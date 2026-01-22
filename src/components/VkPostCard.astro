@@ -1,0 +1,44 @@
+---
+export interface Props {
+  post: {
+    id: number;
+    text: string;
+    date: number;
+    attachments?: Array<{
+      type: string;
+      photo?: {
+        sizes: Array<{ url: string; type: string }>;
+      };
+    }>;
+  };
+}
+
+const { post } = Astro.props;
+import { formatDate, getPostImage } from '../lib/vk';
+
+const image = getPostImage(post);
+const formattedDate = formatDate(post.date);
+---
+
+<article class="bg-white rounded-lg shadow-md overflow-hidden">
+  {image && (
+    <img 
+      src={image} 
+      alt="Пост из ВКонтакте" 
+      class="w-full h-48 object-cover"
+      loading="lazy"
+    />
+  )}
+  <div class="p-6">
+    <time class="text-sm text-gray-500">{formattedDate}</time>
+    <p class="mt-2 text-gray-800 leading-relaxed">{post.text}</p>
+    <a 
+      href={`https://vk.com/wall-${import.meta.env.VK_GROUP_ID}_${post.id}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-block mt-4 text-blue-600 hover:text-blue-800 font-medium"
+    >
+      Читать в ВК →
+    </a>
+  </div>
+</article>

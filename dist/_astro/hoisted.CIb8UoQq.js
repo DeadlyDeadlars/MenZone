@@ -1,0 +1,1 @@
+import"./hoisted.CKHRJ_wq.js";function s(t){const e=document.getElementById(`answer-${t}`),n=document.getElementById(`icon-${t}`);e.classList.contains("hidden")?(e.classList.remove("hidden"),n.style.transform="rotate(180deg)"):(e.classList.add("hidden"),n.style.transform="rotate(0deg)")}window.toggleFaq=s;

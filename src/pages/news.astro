@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VkPostCard from '../components/VkPostCard.astro';
+import { getVkPosts } from '../lib/vk';
+
+const posts = await getVkPosts(12);
+---
+
+<BaseLayout title="Новости - MenZone" description="Последние новости и поступления в магазине мужской одежды MenZone">
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold mb-4">Новости и поступления</h1>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          Следите за последними новинками, акциями и событиями в нашем магазине. 
+          Все актуальные новости мы публикуем в нашей группе ВКонтакте.
+        </p>
+      </div>
+
+      {posts.length > 0 ? (
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {posts.map(post => (
+            <VkPostCard post={post} />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-12">
+          <div class="bg-gray-100 rounded-lg p-8 max-w-md mx-auto">
+            <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+            </svg>
+            <h3 class="text-xl font-semibold mb-2">Новости загружаются</h3>
+            <p class="text-gray-600 mb-4">
+              Для отображения новостей необходимо настроить интеграцию с ВКонтакте
+            </p>
+            <a 
+              href="https://vk.com/your_group" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
+            >
+              Перейти в группу ВК
+            </a>
+          </div>
+        </div>
+      )}
+
+      <div class="text-center mt-12">
+        <div class="bg-black text-white p-8 rounded-lg max-w-2xl mx-auto">
+          <h2 class="text-2xl font-semibold mb-4">Не пропускайте новинки!</h2>
+          <p class="mb-6">
+            Подписывайтесь на нашу группу ВКонтакте, чтобы первыми узнавать о новых поступлениях и акциях
+          </p>
+          <a 
+            href="https://vk.com/your_group" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="bg-white text-black px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
+          >
+            Подписаться на ВК
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

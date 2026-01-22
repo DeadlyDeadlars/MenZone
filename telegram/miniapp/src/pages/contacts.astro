@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const PHONE = '+7 (XXX) XXX-XX-XX';
+const ADDRESS = 'г. Город, ул. Улица, д. 1';
+const HOURS = 'Пн-Вс: 10:00-21:00';
+const VK_URL = 'https://vk.com/menszone';
+---
+<Layout title="Контакты">
+  <div class="p-4 max-w-md mx-auto">
+    <h1 class="text-2xl font-bold mb-4">📍 Контакты</h1>
+    
+    <div class="bg-dark-card rounded-xl p-4 space-y-4">
+      <div>
+        <div class="text-gray-400 text-sm">Адрес</div>
+        <div class="font-semibold">{ADDRESS}</div>
+      </div>
+      <div>
+        <div class="text-gray-400 text-sm">Время работы</div>
+        <div class="font-semibold">{HOURS}</div>
+      </div>
+      <div>
+        <div class="text-gray-400 text-sm">Телефон</div>
+        <div class="font-semibold">{PHONE}</div>
+      </div>
+    </div>
+
+    <div class="mt-4 space-y-3">
+      <a href={`tel:${PHONE.replace(/\D/g, '')}`} class="block w-full bg-green-600 text-white text-center py-3 rounded-xl font-semibold">
+        📞 Позвонить
+      </a>
+      <button 
+        onclick={`Telegram.WebApp.openLink('${VK_URL}')`}
+        class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold"
+      >
+        💬 Написать в ВК
+      </button>
+    </div>
+  </div>
+</Layout>

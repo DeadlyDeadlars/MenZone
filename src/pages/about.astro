@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="О магазине - MenZone" description="История и концепция магазина мужской одежды MenZone">
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-bold mb-8 text-center">О магазине MenZone</h1>
+        
+        <div class="grid md:grid-cols-2 gap-12 mb-12">
+          <div>
+            <h2 class="text-2xl font-semibold mb-4">Наша история</h2>
+            <p class="text-gray-600 mb-4">
+              MenZone был основан с простой идеей: каждый мужчина заслуживает качественную, 
+              стильную одежду, которая подчеркивает его индивидуальность.
+            </p>
+            <p class="text-gray-600 mb-4">
+              Начав как небольшой магазин, мы выросли в признанный бренд, 
+              который доверяют тысячи клиентов по всей стране.
+            </p>
+          </div>
+          <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center">
+            <span class="text-gray-500">Фото основателей</span>
+          </div>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold mb-6">Наша концепция</h2>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <h3 class="text-xl font-semibold mb-3">Качество превыше всего</h3>
+              <p class="text-gray-600">
+                Мы тщательно отбираем каждый бренд и проверяем качество материалов, 
+                чтобы наши клиенты получали только лучшее.
+              </p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <h3 class="text-xl font-semibold mb-3">Индивидуальный подход</h3>
+              <p class="text-gray-600">
+                Каждый клиент уникален, и мы помогаем найти стиль, 
+                который идеально подходит именно вам.
+              </p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+              <h3 class="text-xl font-semibold mb-3">Современные тренды</h3>
+              <p class="text-gray-600">
+                Мы следим за последними тенденциями моды, но не забываем 
+                о классических решениях, которые никогда не выйдут из моды.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-12">
+          <h2 class="text-2xl font-semibold mb-6">Наши преимущества</h2>
+          <div class="space-y-4">
+            <div class="flex items-start space-x-4">
+              <div class="bg-green-500 text-white w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                ✓
+              </div>
+              <div>
+                <h3 class="font-semibold">Широкий ассортимент</h3>
+                <p class="text-gray-600">От повседневной одежды до деловых костюмов</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div class="bg-green-500 text-white w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                ✓
+              </div>
+              <div>
+                <h3 class="font-semibold">Профессиональные консультации</h3>
+                <p class="text-gray-600">Наши стилисты помогут подобрать идеальный образ</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div class="bg-green-500 text-white w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                ✓
+              </div>
+              <div>
+                <h3 class="font-semibold">Гарантия качества</h3>
+                <p class="text-gray-600">Мы уверены в качестве нашей продукции</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div class="bg-green-500 text-white w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                ✓
+              </div>
+              <div>
+                <h3 class="font-semibold">Удобное расположение</h3>
+                <p class="text-gray-600">Легко добраться на любом транспорте</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center bg-gray-100 p-8 rounded-lg">
+          <h2 class="text-2xl font-semibold mb-4">Готовы обновить свой гардероб?</h2>
+          <p class="text-gray-600 mb-6">
+            Приходите к нам в магазин или следите за новинками в наших социальных сетях
+          </p>
+          <div class="space-x-4">
+            <a href="/contacts" class="bg-black text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition">
+              Наши контакты
+            </a>
+            <a href="/news" class="border border-black px-6 py-3 rounded-lg font-semibold hover:bg-black hover:text-white transition">
+              Смотреть новинки
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqData = [
+  {
+    question: "Какие бренды представлены в вашем магазине?",
+    answer: "Мы работаем с проверенными брендами мужской одежды, включая как международные, так и российские марки. Полный список брендов можно уточнить у наших консультантов."
+  },
+  {
+    question: "Есть ли у вас система скидок?",
+    answer: "Да, у нас действует программа лояльности для постоянных клиентов. Также регулярно проводятся сезонные акции и распродажи."
+  },
+  {
+    question: "Можно ли примерить одежду перед покупкой?",
+    answer: "Конечно! В нашем магазине есть просторные примерочные кабины. Наши консультанты помогут подобрать правильный размер."
+  },
+  {
+    question: "Какие способы оплаты вы принимаете?",
+    answer: "Мы принимаем наличные, банковские карты всех основных платежных систем, а также безналичный расчет для юридических лиц."
+  },
+  {
+    question: "Есть ли доставка?",
+    answer: "В настоящее время мы работаем только в формате розничного магазина. Информацию о возможности доставки уточняйте по телефону."
+  },
+  {
+    question: "Можно ли вернуть или обменять товар?",
+    answer: "Да, в течение 14 дней с момента покупки вы можете вернуть или обменять товар при наличии чека и сохранении товарного вида."
+  },
+  {
+    question: "Предоставляете ли вы услуги стилиста?",
+    answer: "Наши опытные консультанты помогут подобрать образ и дадут рекомендации по стилю. Индивидуальные консультации стилиста можно заказать отдельно."
+  },
+  {
+    question: "Как узнать о новых поступлениях?",
+    answer: "Следите за нашими новостями в группе ВКонтакте или на сайте. Также можно подписаться на уведомления о новинках."
+  }
+];
+---
+
+<BaseLayout title="FAQ - MenZone" description="Часто задаваемые вопросы о магазине мужской одежды MenZone">
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h1 class="text-4xl font-bold mb-4">Часто задаваемые вопросы</h1>
+          <p class="text-gray-600">
+            Ответы на самые популярные вопросы о нашем магазине и услугах
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          {faqData.map((item, index) => (
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+              <button 
+                class="w-full text-left p-6 focus:outline-none focus:bg-gray-50 hover:bg-gray-50 transition"
+                onclick={`toggleFaq(${index})`}
+              >
+                <div class="flex justify-between items-center">
+                  <h3 class="text-lg font-semibold pr-4">{item.question}</h3>
+                  <svg 
+                    class="w-5 h-5 text-gray-500 transform transition-transform duration-200" 
+                    id={`icon-${index}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </div>
+              </button>
+              <div 
+                class="hidden px-6 pb-6" 
+                id={`answer-${index}`}
+              >
+                <p class="text-gray-600 leading-relaxed">{item.answer}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-12 text-center bg-gray-100 p-8 rounded-lg">
+          <h2 class="text-2xl font-semibold mb-4">Не нашли ответ на свой вопрос?</h2>
+          <p class="text-gray-600 mb-6">
+            Свяжитесь с нами любым удобным способом, и мы обязательно поможем
+          </p>
+          <div class="space-x-4">
+            <a href="/contacts" class="bg-black text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition">
+              Наши контакты
+            </a>
+            <a href="tel:+7XXXXXXXXXX" class="border border-black px-6 py-3 rounded-lg font-semibold hover:bg-black hover:text-white transition">
+              Позвонить
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleFaq(index) {
+      const answer = document.getElementById(`answer-${index}`);
+      const icon = document.getElementById(`icon-${index}`);
+      
+      if (answer.classList.contains('hidden')) {
+        answer.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+      } else {
+        answer.classList.add('hidden');
+        icon.style.transform = 'rotate(0deg)';
+      }
+    }
+    
+    // Make function globally available
+    window.toggleFaq = toggleFaq;
+  </script>
+</BaseLayout>

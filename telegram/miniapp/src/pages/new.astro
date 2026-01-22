@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Заглушка — заменить на API
+const products = [
+  { id: '1', name: 'Классическая рубашка', price: 3500, image: '/placeholder.jpg' },
+  { id: '2', name: 'Джинсы Slim Fit', price: 5900, image: '/placeholder.jpg' },
+  { id: '3', name: 'Кожаная куртка', price: 15000, image: '/placeholder.jpg' },
+];
+---
+<Layout title="Новинки">
+  <div class="p-4 max-w-md mx-auto">
+    <h1 class="text-2xl font-bold mb-4">🆕 Новинки</h1>
+    <div class="space-y-4">
+      {products.map(p => (
+        <div class="bg-dark-card rounded-xl overflow-hidden">
+          <div class="aspect-square bg-gray-700"></div>
+          <div class="p-4">
+            <h3 class="font-semibold">{p.name}</h3>
+            <p class="text-dark-accent font-bold mt-1">{p.price.toLocaleString('ru')} ₽</p>
+            <button 
+              onclick="Telegram.WebApp.openTelegramLink('https://t.me/menszone_shop')"
+              class="w-full mt-3 bg-dark-accent text-white py-2 rounded-lg"
+            >
+              Написать в магазин
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>

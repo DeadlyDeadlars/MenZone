@@ -1,0 +1,96 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = "MenZone - магазин качественной мужской одежды", image } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonicalURL}>
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonicalURL}>
+  {image && <meta property="og:image" content={image}>}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+</head>
+<body class="min-h-screen bg-gray-50">
+  <header class="bg-black text-white">
+    <nav class="container mx-auto px-4 py-4">
+      <div class="flex justify-between items-center">
+        <a href="/" class="text-2xl font-bold">MenZone</a>
+        <div class="hidden md:flex space-x-6">
+          <a href="/" class="hover:text-gray-300">Главная</a>
+          <a href="/catalog" class="hover:text-gray-300">Каталог</a>
+          <a href="/about" class="hover:text-gray-300">О магазине</a>
+          <a href="/news" class="hover:text-gray-300">Новости</a>
+          <a href="/reviews" class="hover:text-gray-300">Отзывы</a>
+          <a href="/contacts" class="hover:text-gray-300">Контакты</a>
+        </div>
+        <button class="md:hidden" id="mobile-menu-btn">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="md:hidden hidden mt-4" id="mobile-menu">
+        <a href="/" class="block py-2 hover:text-gray-300">Главная</a>
+        <a href="/catalog" class="block py-2 hover:text-gray-300">Каталог</a>
+        <a href="/about" class="block py-2 hover:text-gray-300">О магазине</a>
+        <a href="/news" class="block py-2 hover:text-gray-300">Новости</a>
+        <a href="/reviews" class="block py-2 hover:text-gray-300">Отзывы</a>
+        <a href="/contacts" class="block py-2 hover:text-gray-300">Контакты</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="bg-gray-900 text-white py-8 mt-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">MenZone</h3>
+          <p class="text-gray-400 text-sm">Магазин качественной мужской одежды</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Контакты</h4>
+          <p class="text-gray-400 text-sm">Телефон: +7 (XXX) XXX-XX-XX</p>
+          <p class="text-gray-400 text-sm">Email: info@menzone.ru</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Социальные сети</h4>
+          <div class="flex flex-wrap gap-4">
+            <a href="#" class="text-gray-400 hover:text-white text-sm">ВКонтакте</a>
+            <a href="#" class="text-gray-400 hover:text-white text-sm">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+        <p class="text-sm">&copy; 2026 MenZone. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu?.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

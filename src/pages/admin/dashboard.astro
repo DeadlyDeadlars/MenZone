@@ -1,0 +1,111 @@
+---
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const isAuthenticated = Astro.cookies.get('admin_auth')?.value === 'true';
+
+if (!isAuthenticated) {
+  return Astro.redirect('/admin');
+}
+---
+
+<BaseLayout title="Панель управления - MenZone">
+  <section class="py-8 bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold">Панель управления</h1>
+        <a href="/admin/logout" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">
+          Выйти
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="text-gray-500 text-sm font-medium">Товары</h3>
+          <p class="text-3xl font-bold mt-2">12</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="text-gray-500 text-sm font-medium">Новости</h3>
+          <p class="text-3xl font-bold mt-2">8</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="text-gray-500 text-sm font-medium">Отзывы</h3>
+          <p class="text-3xl font-bold mt-2">24</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="text-gray-500 text-sm font-medium">Сообщения</h3>
+          <p class="text-3xl font-bold mt-2">5</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-xl font-bold mb-4">Управление контентом</h2>
+          <div class="space-y-3">
+            <a href="/admin/products" class="block p-4 border rounded-lg hover:bg-gray-50 transition">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-semibold">Товары</h3>
+                  <p class="text-sm text-gray-600">Управление каталогом товаров</p>
+                </div>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </a>
+            <a href="/admin/reviews" class="block p-4 border rounded-lg hover:bg-gray-50 transition">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-semibold">Отзывы</h3>
+                  <p class="text-sm text-gray-600">Модерация отзывов клиентов</p>
+                </div>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </a>
+            <a href="/admin/settings" class="block p-4 border rounded-lg hover:bg-gray-50 transition">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-semibold">Настройки</h3>
+                  <p class="text-sm text-gray-600">Общие настройки сайта</p>
+                </div>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+          <h2 class="text-xl font-bold mb-4">Последние сообщения</h2>
+          <div class="space-y-4">
+            <div class="border-b pb-3">
+              <div class="flex justify-between items-start mb-1">
+                <p class="font-medium">Иван Петров</p>
+                <span class="text-xs text-gray-500">2 часа назад</span>
+              </div>
+              <p class="text-sm text-gray-600">Вопрос о доставке товара...</p>
+            </div>
+            <div class="border-b pb-3">
+              <div class="flex justify-between items-start mb-1">
+                <p class="font-medium">Алексей Сидоров</p>
+                <span class="text-xs text-gray-500">5 часов назад</span>
+              </div>
+              <p class="text-sm text-gray-600">Интересует наличие размера...</p>
+            </div>
+            <div class="pb-3">
+              <div class="flex justify-between items-start mb-1">
+                <p class="font-medium">Дмитрий Иванов</p>
+                <span class="text-xs text-gray-500">1 день назад</span>
+              </div>
+              <p class="text-sm text-gray-600">Благодарность за качество...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
